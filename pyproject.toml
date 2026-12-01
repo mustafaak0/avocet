@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avocet"
+version = "0.1.0"
+description = "Windows event-log triage for SOC analysts: brute force, Kerberos abuse, credential dumping, persistence and defense tampering from exported events"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "mustafaak0" }]
+keywords = [
+    "windows-event-log",
+    "evtx",
+    "sysmon",
+    "threat-hunting",
+    "dfir",
+    "soc",
+    "blue-team",
+    "security",
+    "mitre-attack",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: 10",
+    "Programming Language :: Python :: 3 :: 11",
+    "Programming Language :: Python :: 3 :: 12",
+    "Programming Language :: Python :: 3 :: 13",
+    "Topic :: Security",
+    "Topic :: System :: Logging",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+avocet = "avocet.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["avocet*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RET", "W"]
+# `ruff format` wraps code to the line length; what stays long is prose in rule descriptions and regexes.
+ignore = ["E501"]
